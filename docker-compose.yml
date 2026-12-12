@@ -1,0 +1,25 @@
+services:
+  notice:
+    image: ghcr.io/hausen1012/blog-notice:latest
+    build: .
+    container_name: blog-notice
+    ports:
+      - "80:80"
+    environment:
+      PAGE_TITLE: "站点公告 — 博客已停更"
+      BADGE_TEXT: "SITE ARCHIVED · 站点停更公告"
+      MAIN_HEADING: "原博客已下线停止访问。"
+      SUBTITLE: "因站点长期维护成本与合规整改要求，原博客已停止更新并下线全部历史文章。感谢所有曾经来访、阅读和留言的朋友，有缘再会。"
+      STATUS_LABEL: "01 / STATUS"
+      STATUS_TITLE: "内容已下线归档"
+      STATUS_DESC: "原博客动态服务与文章页面已全部停止对外访问。"
+      REDIRECT_LABEL: "02 / REDIRECT"
+      REDIRECT_TITLE: "新址暂未公开"
+      REDIRECT_DESC: "如后续启用新域名或发布文章归档，将通过原渠道另行公告。"
+      # 可选：填写新站点 URL 后，右侧面板将自动变成可点击跳转卡片
+      REDIRECT_URL: ""
+      FOOTER_NOTE: "山高水长，江湖再见。"
+      # 设为空字符串 "" 则隐藏对应备案号
+      ICP_NUMBER: "京ICP备00000000号-1"
+      PSB_NUMBER: "京公网安备 00000000000000号"
+    restart: unless-stopped

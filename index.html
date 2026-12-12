@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="博客停更与迁址公告">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2309090b'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <title data-env="PAGE_TITLE">站点公告 — 博客已停更</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    :root {
+      --bg: #09090b;
+      --panel: rgba(255, 255, 255, 0.03);
+      --panel-hover: rgba(255, 255, 255, 0.055);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.16);
+      --text: #fafafa;
+      --text-sub: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 48px 20px 32px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+                   "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent),
+        radial-gradient(ellipse 50% 40% at 80% 10%, rgba(168, 85, 247, 0.08), transparent);
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* 细腻网格背景 */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 20%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 35%, #000 20%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 680px;
+      animation: reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 顶部胶囊 */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-sub);
+      letter-spacing: 0.04em;
+      margin-bottom: 24px;
+    }
+
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: breathe 2.4s ease-in-out infinite;
+    }
+
+    @keyframes breathe {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    /* 主标题 */
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 5vw, 40px);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #ffffff 0%, #a1a1aa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      margin: 0 0 36px;
+      font-size: 16px;
+      line-height: 1.8;
+      color: var(--text-sub);
+      max-width: 580px;
+    }
+
+    /* 双栏玻璃面板 */
+    .bento {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .panel {
+      position: relative;
+      padding: 22px 24px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .panel:hover {
+      border-color: var(--border-hover);
+      background: var(--panel-hover);
+    }
+
+    /* 顶部高光线 */
+    .panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 24px;
+      right: 24px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.16), transparent);
+      pointer-events: none;
+    }
+
+    .panel-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .panel-desc {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-sub);
+    }
+
+    a.panel {
+      display: block;
+      text-decoration: none;
+    }
+
+    .panel-arrow {
+      color: var(--accent);
+      margin-left: 4px;
+    }
+
+    /* 页脚与备案 */
+    footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .beian {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 16px;
+    }
+
+    .beian a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .beian a:hover {
+      color: var(--text-sub);
+    }
+
+    @media (max-width: 600px) {
+      .bento {
+        grid-template-columns: 1fr;
+      }
+      footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-bg" aria-hidden="true"></div>
+
+  <main class="container">
+    <div class="badge">
+      <span class="badge-dot" aria-hidden="true"></span>
+      <span data-env="BADGE_TEXT">SITE ARCHIVED · 站点停更公告</span>
+    </div>
+
+    <h1 data-env="MAIN_HEADING">原博客已下线停止访问。</h1>
+
+    <p class="subtitle" data-env="SUBTITLE">因站点长期维护成本与合规整改要求，原博客已停止更新并下线全部历史文章。感谢所有曾经来访、阅读和留言的朋友，有缘再会。</p>
+
+    <div class="bento">
+      <div class="panel">
+        <div class="panel-label" data-env="STATUS_LABEL">01 / STATUS</div>
+        <div class="panel-title" data-env="STATUS_TITLE">内容已下线归档</div>
+        <div class="panel-desc" data-env="STATUS_DESC">原博客动态服务与文章页面已全部停止对外访问。</div>
+      </div>
+
+      <!-- 若设置了 REDIRECT_URL 环境变量，此处会自动变为可点击跳转卡片 -->
+      <div class="panel" data-env-panel="REDIRECT_URL">
+        <div class="panel-label" data-env="REDIRECT_LABEL">02 / REDIRECT</div>
+        <div class="panel-title" data-env="REDIRECT_TITLE">新址暂未公开</div>
+        <div class="panel-desc" data-env="REDIRECT_DESC">如后续启用新域名或发布文章归档，将通过原渠道另行公告。</div>
+      </div>
+    </div>
+
+    <footer>
+      <span data-env="FOOTER_NOTE">山高水长，江湖再见。</span>
+      <div class="beian" data-env-group="BEIAN">
+        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" data-env="ICP_NUMBER">京ICP备00000000号-1</a>
+        <a href="https://beian.mps.gov.cn/" target="_blank" rel="noopener noreferrer" data-env="PSB_NUMBER">京公网安备 00000000000000号</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>
